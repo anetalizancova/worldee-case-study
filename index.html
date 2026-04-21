@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worldee Growth Strategy — Case Study</title>
+<meta name="description" content="Senior Growth Marketer case study: from 0.07% to 0.6% booking conversion at Worldee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#00B67A;--green-dark:#009966;--green-light:#f0faf5;--green-border:#d0eed8;--text:#1a1a2e;--text-secondary:#555;--text-muted:#888;--bg:#fff;--bg-alt:#f8f9fb;--border:#e5e7eb;--radius:10px;--shadow:0 1px 3px rgba(0,0,0,.06)}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg);line-height:1.7;font-size:15px}
+
+/* Hero */
+.hero{max-width:820px;margin:0 auto;padding:56px 24px 40px;text-align:center}
+.hero-label{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.hero h1{font-size:clamp(28px,5vw,42px);font-weight:700;margin-bottom:12px;color:var(--text)}
+.hero .subtitle{font-size:17px;color:var(--text-secondary);max-width:620px;margin:0 auto 24px}
+.hero .author{font-size:13px;color:var(--text-muted);margin-bottom:28px}
+.dl-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dl-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;font-size:12px;font-weight:600;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text-secondary);cursor:pointer;transition:.15s}
+.dl-btn:hover{border-color:var(--green);color:var(--green)}
+.dl-btn svg{width:14px;height:14px}
+.dl-btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.dl-btn.primary:hover{background:var(--green-dark)}
+
+/* Nav */
+.nav-wrap{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav{max-width:820px;margin:0 auto;display:flex;gap:2px;padding:0 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex-shrink:0;padding:12px 16px;font-size:13px;font-weight:500;color:var(--text-muted);text-decoration:none;border-bottom:2px solid transparent;transition:.15s;white-space:nowrap}
+.nav a:hover{color:var(--text)}
+.nav a.active{color:var(--green);border-bottom-color:var(--green)}
+
+/* Content */
+.content{max-width:820px;margin:0 auto;padding:0 24px 80px}
+.section{padding-top:48px;scroll-margin-top:56px}
+.section-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+
+/* Markdown rendered styles */
+.md-body h1{font-size:26px;font-weight:700;margin:0 0 24px;padding-bottom:12px;border-bottom:2px solid var(--green)}
+.md-body h2{font-size:21px;font-weight:700;margin:36px 0 16px;color:var(--text)}
+.md-body h3{font-size:17px;font-weight:600;margin:28px 0 12px}
+.md-body p{margin:0 0 14px;color:var(--text)}
+.md-body ul,.md-body ol{margin:0 0 16px;padding-left:24px}
+.md-body li{margin-bottom:6px}
+.md-body li strong{color:var(--text)}
+.md-body strong{font-weight:600}
+.md-body em{font-style:italic;color:var(--text-secondary)}
+
+/* Tables */
+.md-body table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:14px;display:block;overflow-x:auto}
+.md-body thead{background:var(--green);color:#fff}
+.md-body th{padding:10px 14px;text-align:left;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.md-body td{padding:10px 14px;border-bottom:1px solid var(--border)}
+.md-body tbody tr:nth-child(even){background:var(--bg-alt)}
+.md-body tbody tr:hover{background:var(--green-light)}
+
+/* Callout blocks — "How I'd test it" */
+.md-body p em:first-child{display:block;background:var(--green-light);border-left:3px solid var(--green);padding:12px 16px;border-radius:0 6px 6px 0;margin:8px 0 16px;font-style:normal;color:var(--text-secondary);font-size:14px;line-height:1.6}
+
+/* Blockquotes */
+.md-body blockquote{border-left:3px solid var(--green);background:var(--green-light);padding:14px 18px;margin:16px 0;border-radius:0 var(--radius) var(--radius) 0}
+.md-body blockquote p{margin:0;color:var(--text-secondary);font-size:14px}
+
+/* Code / inline */
+.md-body code{background:var(--bg-alt);padding:2px 6px;border-radius:4px;font-size:13px}
+
+/* Horizontal rules */
+.md-body hr{border:none;height:1px;background:var(--border);margin:32px 0}
+
+/* Footer */
+.footer{text-align:center;padding:32px 24px;border-top:1px solid var(--border);color:var(--text-muted);font-size:13px}
+.footer span{color:var(--green);font-weight:600}
+
+/* Responsive */
+@media(max-width:640px){
+  .hero{padding:40px 16px 28px}
+  .content{padding:0 16px 60px}
+  .md-body h1{font-size:22px}
+  .md-body h2{font-size:18px}
+  .md-body table{font-size:13px}
+  .nav a{padding:10px 12px;font-size:12px}
+}
+
+/* Print */
+@media print{
+  .nav-wrap,.dl-row{display:none}
+  .section{page-break-before:always}
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-label">Case Study — Senior Growth Marketer</div>
+  <h1>Worldee Growth Strategy</h1>
+  <p class="subtitle">From 0.07% to 0.6% booking conversion — funnel diagnosis, 90-day plan, conversion strategy, lead nurture architecture, and measurement system.</p>
+  <p class="author">Prepared by Aneta Lizancova · April 2026</p>
+  <div class="dl-row">
+    <button class="dl-btn primary" onclick="downloadAll()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download All Sections</button>
+    <button class="dl-btn" onclick="downloadSection('a')">A: Funnel</button>
+    <button class="dl-btn" onclick="downloadSection('b')">B: 90 Days</button>
+    <button class="dl-btn" onclick="downloadSection('c')">C: Conversion</button>
+    <button class="dl-btn" onclick="downloadSection('d')">D: Lead Gen</button>
+    <button class="dl-btn" onclick="downloadSection('e')">E: Measurement</button>
+  </div>
+</header>
+
+<!-- Navigation -->
+<nav class="nav-wrap"><div class="nav">
+  <a href="#section-a" data-section="section-a">A: Funnel Diagnosis</a>
+  <a href="#section-b" data-section="section-b">B: First 90 Days</a>
+  <a href="#section-c" data-section="section-c">C: 0.1% → 0.6%</a>
+  <a href="#section-d" data-section="section-d">D: Lead Gen & Nurture</a>
+  <a href="#section-e" data-section="section-e">E: Measurement</a>
+</div></nav>
+
+<!-- Content -->
+<main class="content">
+  <div id="section-a" class="section"><div class="section-label">Section A</div><div id="md-a" class="md-body"></div></div>
+  <div id="section-b" class="section"><div class="section-label">Section B</div><div id="md-b" class="md-body"></div></div>
+  <div id="section-c" class="section"><div class="section-label">Section C</div><div id="md-c" class="md-body"></div></div>
+  <div id="section-d" class="section"><div class="section-label">Section D</div><div id="md-d" class="md-body"></div></div>
+  <div id="section-e" class="section"><div class="section-label">Section E</div><div id="md-e" class="md-body"></div></div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">Prepared for <span>Worldee</span> · April 2026</footer>
+
+<script>
+/* ── Markdown content (embedded) ── */
+const mdContent = {};
+
+mdContent.a = `# Section A: Funnel Diagnosis — How I Would Understand What Is Broken
+
+## Mapping the Funnel: Key Stages and User States
+
+Based on my hands-on walkthrough of the Worldee booking flow (Iceland 6-day road trip, Madeira 8-day road trip), I would map the funnel into these key stages:
+
+**1. Discovery → Trip Page View**
+User lands on a trip page — either from Google Search, Meta ad, organic, or referral. This is the first moment of truth: does the page hook them within the first 5 seconds? The trip page is content-rich (itinerary, map, photos, accommodation details, flights, car) but also long — users need a reason to stay and scroll.
+
+**2. Engagement & Exploration**
+User scrolls, reads the day-by-day itinerary, checks the interactive map, browses the photo gallery, looks at what's included (flights, accommodation, car, app guide). This is where intent starts forming. I'd also distinguish a sub-stage here: **Trip Comparison** — the user views multiple trip pages across different destinations, comparing options. This behaviour (visible through returning visitor and multi-page view data) signals genuine travel planning, not just browsing.
+
+**3. Configuration**
+User selects departure city, travel dates, number of travellers. This is a soft commitment — they're mentally trying the trip on for size. The calendar with per-day pricing is a strong feature here but also introduces decision complexity: prices vary dramatically by date (e.g. 31K vs 49K CZK for Iceland depending on the week), and the site shows 7-8 departure cities with different prices (Praha 38K, Katovice 31K, Berlín 37K). Each variable adds a reason to hesitate.
+
+**4. Checkout Entry ("Pokračovat")**
+User clicks "Continue" and enters the 8-step checkout flow. This is the hard commitment moment — and where the funnel gets heavy.
+
+**5. Checkout Steps (8 steps)**
+Reservation type → Accommodation → Car rental → Traveller details → Luggage → Insurance → Summary & Payment. Each step is a separate page with its own decisions. The right sidebar shows a running price summary and Worldee guarantees, which is good — but once inside the flow, trust signals thin out significantly.
+
+**6. Payment & Confirmation**
+Final conversion. The "Bezstarostná rezervace" option (pay 0 CZK today, full payment weeks later) is a powerful trust lever that currently exists — the question is whether it's prominent enough throughout the journey.
+
+**User states I would care about:**
+
+- **Browsers**: high volume, low intent — came to look, not to buy (yet). Likely >80% of trip page visitors.
+- **Explorers**: engaged with multiple trip pages, compared destinations or dates — actively planning, not just browsing. This is a distinct state from one-page browsers.
+- **Considerers**: configured a trip (selected dates/city), interacted with the price calendar, maybe used "Poslat nabídku do e-mailu" (send offer to email). Showing purchase consideration.
+- **Intenders**: entered checkout and got deep (past accommodation/car steps). High intent, something specific stopped them.
+- **Bookers**: completed the purchase.
+- **Returners**: came back multiple times before booking. Critical for understanding the real decision window — and for sizing the nurture opportunity.
+
+## Data and Signals I Would Want in the First 2-3 Weeks
+
+Rather than a generic list of tools, here's specifically what I'd look at and why:
+
+**GA4 Funnel Exploration + Micro-Conversion Tracking** — set up (or verify) event tracking for every checkout step, but also for key engagement actions on the trip page itself: calendar interaction, departure city selection, photo gallery opens, itinerary day expansion clicks, map interactions, "Poslat nabídku do e-mailu" clicks. I need to see exact drop-off rates between each of the 8 checkout steps. But I also need to understand what happens BEFORE checkout — if 95% of users never interact with the price calendar, the problem starts much earlier than step 5.
+
+**Session Recordings (Hotjar/PostHog)** — watch 50-100 sessions of people who entered checkout but didn't finish. What are they doing at traveller details? Are they hesitating, going back, leaving to check something? Also watch sessions on trip pages specifically: how far do people scroll on the long trip detail page? Do they engage with the itinerary, or jump straight to price? Do they see the "How it works" section or scroll past it? Do they find and use the "send to email" feature? This qualitative data will tell us things no analytics dashboard can.
+
+**Google Ads data cross-referenced with GA4** — which search queries bring people who actually configure a trip or enter checkout vs. those who bounce? If "dovolená Madeira" brings browsers and "self guided trip Madeira" or "road trip Island itinerář" brings intenders, that fundamentally changes budget allocation. I'd also look at whether brand queries ("Worldee") convert at a meaningfully different rate — this tells us how much of our problem is awareness vs. funnel friction.
+
+**Returning visitor analysis** — what % of bookers visited the site multiple times before converting? What was the average time from first visit to booking? How many trip pages did they view before deciding? This tells us whether we have a conversion problem or a nurture problem (or both). If 70% of bookers visited 3+ times over 2-3 weeks, our priority is building a system that stays in touch during that window, not optimizing for first-visit conversion.
+
+**Support/customer service logs and telesales data** — what questions do people ask before buying? What objections come up? "Is this a real company?", "What happens if my flight changes?", "Can I modify the itinerary?" — this is qualitative gold that no analytics tool can replace. I'd specifically look for patterns that map to the checkout drop-off at traveller details: is it a trust issue (people don't want to give passport data to an unknown brand) or a practical issue (they don't have passport numbers handy)?
+
+**Email/CRM data** — how many emails are we capturing through the existing "Poslat nabídku do e-mailu" feature? What's the open/click rate on those emails? Do people who receive the offer email ever come back and book? Is there any abandoned checkout flow running? If not, that's a massive leak we can plug immediately. I'd also want to see whether we have any data on cross-trip interest (people who viewed multiple destinations) to understand the opportunity for recommendation-based nurture.
+
+## Top 5 Most Likely Root Causes for 0.07% Booking Conversion
+
+**1. The product category is unfamiliar — users don't understand what they're buying**
+
+This is the root cause I'd investigate first because it affects everything downstream. "Self-guided trip" is not a category most Czech consumers recognise. When someone searches "dovolená Madeira," they expect a hotel package (Fischer, Čedok) or a DIY booking tool (Booking.com, Skyscanner). Worldee is genuinely different — a curated itinerary from a real traveller, with all services bundled, used through an app.
+
+The trip detail page is rich and well-designed, but it's also very long. The "Jak Worldee funguje" (How it works) explainer section sits far below the fold. A first-time visitor from a Google ad likely sees the hero image, price, and itinerary preview — but may not understand the fundamental concept before deciding whether to engage or leave. If they don't grasp what makes Worldee different from booking a hotel on Booking.com, no amount of checkout optimisation will matter.
+
+This is especially critical for international expansion: in new markets where Worldee has zero brand awareness, category education becomes even more important. The concept needs to be self-explanatory within the first 10 seconds of landing on any page.
+
+*How I'd test it:* A/B test a short "How it works" explainer (3-step visual or 15-second video) placed above the fold on trip pages, specifically for new visitors (first session). Measure impact on scroll depth, time on page, and checkout entry rate. If new visitors who see the explainer engage 20%+ more, we know education is a primary bottleneck — and we'd build this into every landing page, ad, and onboarding moment, including for future international markets.
+
+**2. Checkout friction — 8 steps is too many for a first-time buyer**
+
+The current checkout has 8 separate pages: reservation type, accommodation, car rental, traveller details, luggage, insurance, summary & payment. Each step requires decisions and each page is an exit point. For context: Booking.com completes a hotel booking in 2 steps (details → payment). Ryanair has 4 steps but each is an upsell, not a new decision — the core booking is 2 clicks. Kiwi.com does 3 steps.
+
+Many of Worldee's checkout "decisions" are actually confirmations of pre-selected defaults (the recommended accommodation, the included car). Converting these from "decision steps" into "confirmation moments" within fewer pages would reduce exits while preserving user choice.
+
+The reported big drop at "traveller details" is particularly telling — this is likely where users first face a heavy form (names, emails, phone numbers, possibly passport details for all travellers). For a brand they've just discovered, handing over personal data for multiple family members is a trust barrier, not just a UX friction.
+
+*How I'd test it:* Measure exact drop-off between each step. Then A/B test a simplified 3-4 step checkout where accommodation and car selections carry over automatically from the trip page, and traveller details are streamlined to essentials only (name, email, phone — delay passport details to post-booking confirmation where they feel less intrusive). This simplified flow architecture also scales better internationally: fewer localisation points, simpler to adapt for different markets.
+
+**3. The existing soft conversion (email capture) is likely underperforming**
+
+Worldee does have a "Poslat nabídku do e-mailu" (send offer to email) feature on trip pages near the price box — which is the right idea. However, based on my walkthrough, this feature is relatively subtle compared to the primary "Pokračovat" (Continue) CTA. For a high-consideration product where the decision window stretches over weeks or months (family vacation, couples planning together), the soft conversion path needs to be at least as prominent as the hard conversion path.
+
+The question isn't whether email capture exists — it's whether it's working hard enough. What's the current capture rate? Is it 0.5% or 5%? Is the follow-up email compelling enough to bring people back? Are there any additional capture mechanisms (price alerts, trip saving, PDF download)?
+
+*How I'd test it:* First, measure the current capture rate of the existing feature. Then test variants: different placement (sticky button vs. inline), different value propositions ("Get price alerts for this trip" vs. "Save this trip" vs. "Send full itinerary to your email"), and an exit-intent trigger for users who spent 30+ seconds on the page. Target: >5% capture rate. Even a 3-5% capture rate with decent nurture would dramatically change the funnel math. This capture-then-nurture model is also the key to international expansion — in new markets with zero brand awareness, first-visit conversion will be even lower, so the ability to build a relationship over time becomes essential.
+
+**4. Decision paralysis from too many simultaneous variables**
+
+The trip page and checkout present many simultaneous decisions: which departure city (7-8 options across multiple countries, each with different prices), which date (30+ options with dramatically different prices — prices can vary by 50-60% depending on the week), which accommodation tier (basic/recommended/premium with real price differences), which car, which insurance level. For a high-consideration purchase, this volume of choices can freeze people rather than empower them.
+
+The calendar showing massive price differences between days may trigger "I should wait for a better price" instead of "I should book now." The multi-country departure city list (Praha, Katovice, Berlín, Krakov, Mnichov, Frankfurt, Vídeň) is excellent for international flexibility but adds another layer of comparison for Czech users who might wonder whether flying from Katowice saves enough to justify the drive.
+
+*How I'd test it:* Test a "recommended package" default flow where the system pre-selects the best value combination and the user only needs to confirm or adjust. Measure conversion rate of "guided" flow vs. current "choose everything" flow. Also test whether showing "best value dates this month" (highlighting 3-4 optimal dates) reduces decision time versus the full calendar view. For international scaling, this "smart defaults" approach is critical — each market will have different departure cities and price sensitivities, and the system needs to surface the best option automatically rather than overwhelm users with all options.
+
+**5. Trust deficit at decision moments — especially in checkout**
+
+Worldee has invested well in trust signals: 4.9/5 rating across 876 reviews, Google and Worldee review badges, Forbes/CzechCrunch/Seznam Zprávy media logos, 4 guarantees (best price, flexibility, satisfaction, worry-free travel), and 24/7 Czech support. These are strong and visible on the trip page.
+
+But for a relatively new brand asking for 30-50K CZK, these trust signals need to be present at the exact moments of decision — near the price, near the CTA button, and especially inside the checkout flow. Currently, once users enter the 8-step checkout, they're mostly alone with forms and prices. The sidebar shows guarantees, but there's no "127 travellers have done this trip" counter, no testimonial near the booking button, no trust bar reinforcing safety at each step.
+
+This trust gap will be even more pronounced in international markets where Worldee has zero brand recognition, no local media mentions, and no word-of-mouth. Building trust signals into the product (not just the marketing pages) is essential for scalable growth.
+
+*How I'd test it:* Add contextual social proof — "X travellers have booked this trip" near the price, a one-line testimonial near the CTA, and a trust bar inside checkout steps ("4.9/5 from 876 reviews · Free cancellation · 24/7 support"). Measure impact on both checkout entry rate and checkout completion rate via A/B test. If trust elements inside checkout lift completion by even 10-15%, they become a standard component we roll out across all markets.
+`;
+
+mdContent.b = `# Section B: First 90 Days in Czech Market — 10 000 EUR Monthly Budget
+
+## Milestones
+
+### Days 0-30: "Audit, Instrument, and First Quick Wins"
+
+**Focus:** Understand the current state of the machine while immediately launching low-effort, high-signal tests. I would not wait a full month before testing — some experiments need zero data to justify. In parallel, build the measurement foundation that will serve us not just in Czechia but as a repeatable playbook for every future market.
+
+**What I would do:**
+- Full audit of existing assets: GA4 setup and event tracking completeness, Google Ads account structure and search query performance, Meta campaigns (if any), email capture data from the existing "Poslat nabídku do e-mailu" feature, CRM data, support tickets and telesales logs
+- Set up proper micro-conversion tracking in GA4 if missing — I need event-level data on every checkout step AND on trip page engagement (calendar interaction, departure city selection, itinerary expansion, photo gallery opens, "send to email" clicks). This granular tracking becomes the template we deploy in every new market later.
+- Watch 50-100 session recordings (Hotjar/PostHog) on trip pages and checkout to understand real user behaviour — specifically looking for: where do people stop scrolling? Do they find the "How it works" section? What happens at the traveller details step?
+- Talk to support/sales team: what questions do people ask before buying? What objections come up? What's the most common reason people call instead of booking online?
+- Interview 5-10 existing customers: how did they find Worldee? How long did they consider before booking? What almost stopped them? Did they consider alternatives? This qualitative data is invaluable and often reveals insights that no dashboard can.
+- In parallel: launch Experiment 1 (trip page experience for first-time visitors) and Experiment 3 (Google Ads messaging test) — both are low-effort and generate learnings immediately
+
+**Expected outcomes:**
+- Clear funnel map with exact drop-off rates at each checkout step + trip page engagement metrics
+- Understanding of which Google queries drive quality traffic vs. browsers
+- Baseline metrics for all key KPIs (documented — this becomes the benchmark for everything we do)
+- First learnings on whether concept education improves engagement
+- First ad copy data on which messaging resonates
+- A measurement framework we can replicate when entering new markets
+
+### Days 31-60: "Test & Learn"
+
+**Focus:** Run isolated experiments based on Month 1 data. The key principle: test ONE major thing at a time so we can clearly attribute what caused any change. No "let's change everything at once and hope it works."
+
+**What I would do:**
+- Launch Experiment 2 (checkout simplification) — likely the biggest lever based on the 8-step checkout friction identified in Section A
+- Launch Experiment 4 (abandoned checkout email flow) — captures value from people already in the funnel
+- Analyse Month 1 ad data: which queries, audiences, and messaging drove the best post-click engagement? Shift budget accordingly. Specifically look at brand vs. generic vs. product-aware query performance.
+- Evaluate the existing "Poslat nabídku do e-mailu" feature: what's the capture rate? What's the follow-up email experience? Is there room for improvement in placement, copy, or value proposition? Test variants if capture rate is below 3%.
+- Begin building content assets for SEO/organic (destination guides, trip planning resources) — this won't pay off in 90 days but needs to start now. Design content in a way that's language-agnostic in structure, so it can be localised for international markets later.
+- Start remarketing on Meta for warm audiences (trip page visitors who didn't enter checkout)
+
+**Expected outcomes:**
+- Data on whether simplified checkout improves completion rate (even directional data matters if statistical significance needs more time — with Worldee's traffic volume, some experiments may need 3-4 weeks for significance, and that's OK)
+- First abandoned checkout recovery conversions
+- Understanding of email capture performance and first variant learnings
+- Clearer picture of which acquisition channels have the best unit economics
+- NOT expecting dramatic conversion lifts yet — this month is about validated learnings, not scaling
+
+### Days 61-90: "Double Down, Systematise, Prepare to Scale"
+
+**Focus:** Scale what works, kill what doesn't, and build the systems that will carry us into the next quarter and into new markets.
+
+**What I would do:**
+- Roll out winning experiments from Month 2 (if checkout simplification showed positive direction, ship it permanently and iterate further)
+- Launch nurture email sequence for captured leads (trip inspiration, social proof, seasonal offers)
+- Launch Experiment 5 (social proof integration at decision moments)
+- Begin testing new acquisition channels: Meta lookalike audiences based on actual bookers, first affiliate/influencer tests with Czech travel content creators
+- Start building the "conversion formula": we should now know roughly what it costs to acquire a lead, what % of leads convert to bookings, what the average time-to-booking is, and which channels deliver the best ROI
+- Document everything in a "Market Launch Playbook" — what worked, what didn't, what the baseline metrics are, what the key learnings were. This becomes the blueprint for entering the first international market.
+
+**Expected outcomes:**
+- A working, measurable system: we know our funnel conversion rates at every step, our CAC by channel, our lead-to-booking timeline, and our email capture-to-booking rate
+- Email list generating its first bookings through nurture
+- 2-3 validated growth levers we can scale in the next quarter
+- Clear roadmap for what to prioritise in months 4-6
+- A repeatable playbook that answers: "When we enter Germany or Austria, what do we do in the first 90 days?"
+
+**What success looks like at Day 90:**
+By Day 90, we should have: a documented conversion formula (X visitors → Y leads → Z checkout entries → W bookings), at least 2-3 validated experiments with clear ship/kill decisions, an email list of 500+ qualified leads, a working abandoned checkout recovery system, and a clear understanding of which acquisition channels have viable unit economics. We probably won't be at 0.6% conversion yet — but we'll know the path to get there, and we'll have a tested playbook we can deploy in the first international market.
+
+## Budget Allocation: 10 000 EUR / Month
+
+### Month 1
+
+| Channel | % | EUR | Rationale |
+|---|---|---|---|
+| Google Search (demand capture) | 60% | 6,000 | People actively searching for destinations = highest existing intent. Priority on high-intent queries ("self guided trip Iceland," "road trip Madeira itinerář," "Worldee") over generic ("Madeira dovolená"). This is the fastest path to data AND conversions. |
+| Remarketing (Google + Meta) | 30% | 3,000 | The brief says "we have decent traffic to trip pages" — this means there's already a warm audience pool to retarget from Day 1. Split into: **very warm** (entered checkout but didn't finish → aggressive retargeting with the specific trip they viewed + "Pay 0 CZK today" messaging) and **warm** (visited trip page, interacted with calendar/itinerary → softer reminder with social proof). This is the cheapest, fastest-signal budget. |
+| Cold social (Meta) | 10% | 1,000 | Minimal spend, purely for learning. Test 2-3 messaging angles on broad travel enthusiast audiences. Goal is NOT conversions — it's understanding which messaging resonates and which creative formats work. These learnings feed directly into international launch creative strategy. |
+
+**Why this split:** In Month 1, I want the majority in demand capture because those users have existing intent. Remarketing gets 30% (more than typical) because there's already warm traffic we can activate immediately — and remarketing data teaches us what messages convert warm audiences, which is essential for nurture design. Cold social gets minimum budget because Worldee's self-guided trip concept needs explanation — and you can't explain a new category in a cold social ad with 1,000 EUR. But we need to start learning.
+
+### Month 2
+
+| Channel | % | EUR | Rationale |
+|---|---|---|---|
+| Google Search | 55% | 5,500 | Narrowed to queries that showed best post-click engagement in Month 1. Better targeting = better efficiency. If brand queries convert 5x better than generic, shift more to brand protection and product-aware terms. |
+| Remarketing | 30% | 3,000 | Stable — audience is growing from Month 1 traffic. Abandoned checkout flow is now running, so remarketing reinforces the email recovery sequence. Test different remarketing creatives: trip-specific vs. social proof vs. "0 CZK today" messaging. |
+| Cold social / testing | 15% | 1,500 | Test lookalike audiences built from actual bookers and high-intent leads. Test video vs. static creative. Test "How it works" explainer ads vs. destination-focused ads. |
+
+### Month 3
+
+| Channel | % | EUR | Rationale |
+|---|---|---|---|
+| Google Search | 45% | 4,500 | More efficient due to 2 months of query optimisation and negative keyword refinement. |
+| Remarketing | 30% | 3,000 | Proven system — stable, high ROI. Now includes email-synced remarketing (different ads for email openers vs. non-openers). |
+| Meta prospecting + content + affiliate | 25% | 2,500 | Expand into channels that showed promise. First paid influencer/affiliate tests with Czech travel content creators. Test first international audience signals if relevant (e.g., Slovak or German travel interest targeting) to gather early learnings for expansion. |
+
+**Overall philosophy:** Start narrow and focused (demand capture + warm retargeting), learn fast, then expand. Cold audiences and upper funnel get more budget only after we've proven we can convert warm traffic efficiently. No point pouring money into brand awareness if our funnel leaks everywhere. And every experiment is designed to produce learnings that transfer to new markets — the messaging angles, creative formats, and audience definitions we validate in Czechia become the starting point internationally.
+
+### Cold vs. Warm vs. Very Warm Breakdown
+
+- **Cold audiences** (never heard of Worldee): ~10% of budget in Month 1, growing to ~25% by Month 3. Meta prospecting, broad Google queries, display. Purpose: fill the top of funnel, test messaging, and learn which value propositions resonate (this directly informs international launch strategy).
+- **Warm audiences** (visited trip page, engaged with content, captured email): ~20% of budget. Google and Meta remarketing with trip-specific creative. Purpose: bring back interested browsers and test which remarketing approaches work best.
+- **Very warm audiences** (entered checkout, multiple visits, saved trip): ~10% of budget but highest expected ROI. Abandoned checkout retargeting, email-synced remarketing. Purpose: convert high-intent users who need a final push.
+- **Demand capture** (active searchers): ~60% of budget in Month 1, decreasing to ~45% by Month 3 as we build warm audiences. Purpose: capture existing intent at the moment of search.
+
+## 5 Experiments in the First 90 Days
+
+### Experiment 1: Trip Page Experience for First-Time Visitors
+
+**Hypothesis:** Most first-time visitors from paid ads don't understand what a "self-guided trip" is. If we add a short, visual "How it works" section above the fold (or replace the current below-fold placement), new visitors will engage more deeply with the trip page and enter checkout at a higher rate — because they'll understand what they're actually buying.
+
+**What I would change:** For first-time visitors (no previous Worldee session), display a compact 3-step visual explainer above the fold on trip pages: "1. Pick a trip designed by a real traveller → 2. We book flights, hotel & car for you → 3. Use the app as your guide on the trip." This can be a small banner or an expandable section that doesn't disrupt the page for returning visitors.
+
+**Target segment:** New visitors from paid acquisition (Google Search and Meta) — the segment most likely to not understand the product category.
+
+**Ship/kill metric:** Checkout entry rate for new visitors. Target: +20% relative increase. Secondary: scroll depth and time on page. If both engagement metrics improve but checkout entry doesn't, the concept education works but the CTA or pricing is the bottleneck — still a valuable learning.
+
+**Effort & timeline:** Low effort (2-3 days design + development). Launch in Week 2. First meaningful data by Week 4.
+
+**Scalability note:** If this works, it becomes a standard component on every trip page and landing page — especially critical for international markets where brand awareness is zero.
+
+### Experiment 2: Checkout Step Reduction
+
+**Hypothesis:** The current 8-step checkout creates decision fatigue and unnecessary drop-offs. Most of the "decision" steps (accommodation, car, luggage, insurance) are actually "confirm the default or upgrade" — the recommended options are pre-selected and most users likely just click through. Consolidating these into fewer steps will reduce exits while preserving user choice. The traveller details step — where the biggest drop reportedly happens — needs particular attention: it likely asks for more information than users feel comfortable giving to a brand they just discovered.
+
+**What I would change:** Redesign checkout from 8 steps to 4:
+1. **Reservation type** (Standardní vs. Bezstarostná — keep as is, this is a meaningful choice with real implications)
+2. **Your package** (single page showing pre-selected accommodation, car, and add-ons with "change" links for each — user confirms the defaults or adjusts. Luggage and insurance included as optional add-ons rather than separate steps. Inspired by Ryanair's approach: the core booking is fast, upsells are visible but don't block progress.)
+3. **Traveller details** (streamlined — only essential fields: name, email, phone. Delay passport details, date of birth, and gender to a post-booking "complete your profile" step where they feel less intrusive and more logical. Show a clear reason: "We'll ask for passport details closer to your trip — you don't need them now.")
+4. **Summary & payment** (with prominent trust bar: "4.9/5 from 876 reviews · Pay 0 CZK today · Free cancellation up to 30 days")
+
+**Target segment:** All users entering checkout.
+
+**Ship/kill metric:** Checkout completion rate (% of users who enter checkout and reach payment). Target: +30% relative increase vs. current 8-step flow. Also monitor average order value — if simplified flow reduces upsell revenue, we need to know.
+
+**Effort & timeline:** Medium-high effort (2-3 weeks development + QA). Design in Month 1, launch A/B test early Month 2. Note: with Worldee's traffic volume, this test may need 3-4 weeks for statistical significance. Directional data at 80% confidence is still actionable — if we see a +25% lift at p=0.08, that's a strong enough signal to iterate on rather than waiting for p<0.05.
+
+**Scalability note:** A simplified checkout flow also reduces localisation effort per market — fewer steps = fewer strings to translate, fewer forms to adapt for local conventions (address formats, ID requirements, payment preferences).
+
+### Experiment 3: Google Ads Messaging & Query Intent Test
+
+**Hypothesis:** Current ad copy likely doesn't communicate Worldee's unique value proposition strongly enough. Users searching "dovolená Madeira" don't know what a self-guided trip is. Testing messaging that clearly articulates what makes Worldee different — and separately testing concept-education messaging — will improve both CTR and post-click quality.
+
+**What I would test:** 4 messaging angles:
+- **Benefit-led:** "Madeira na vlastní pěst — vše zařízené, nic neplánuješ" (freedom + convenience)
+- **Price-led:** "Madeira od 16 753 Kč vč. letů, hotelu i auta — dnes zaplatíš 0 Kč" (value + completeness + zero-risk entry)
+- **Social proof-led:** "Cestu připravil cestovatel, který na Madeiře žil · 4.9/5 z 876 recenzí" (authenticity + trust)
+- **Concept-education:** "Víš, co je self-guided trip? Plán od cestovatele + vše zarezervované = jedeš po svém" (category awareness — tests whether explaining the concept in the ad itself changes traffic quality)
+
+**Target segment:** Google Search users on destination queries (Czech market). Each messaging angle runs on the same query set to enable fair comparison.
+
+**Ship/kill metric:** Not just CTR — I would look at CTR × checkout entry rate (quality-adjusted click rate). A high CTR with zero checkout entries means we're attracting the wrong people with the right headline. The concept-education variant might have lower CTR but higher post-click quality — that's a win.
+
+**Effort & timeline:** Low effort (1 day to set up). Launch in Week 1. First meaningful data by Week 3-4.
+
+**Scalability note:** The winning messaging angle(s) become the starting template for international ad copy. Especially the concept-education angle — if it works in Czechia, it's likely even more important in markets where "self-guided trip" is equally unfamiliar.
+
+### Experiment 4: Abandoned Checkout Email + Remarketing Recovery
+
+**Hypothesis:** Users who entered checkout and provided their email but didn't complete the booking have the highest intent of any non-converting segment. A coordinated email + remarketing sequence within 2-72 hours can recover 5-10% of abandoned checkouts — this is one of the highest-ROI activities in travel e-commerce.
+
+**What I would build:** 3-email automated sequence + coordinated remarketing:
+- **Email 1 (2 hours after abandonment):** "Your [destination] trip is waiting" — trip summary with hero photo, selected dates, price, and a clean CTA back to checkout. Prominently show: "Remember, today you pay 0 CZK" (if Bezstarostná was selected). No pressure, just a helpful reminder.
+- **Email 2 (24 hours):** Address likely objections — social proof (review from a real traveller who did this specific trip), FAQ (cancellation policy, what's included, how the app works during the trip, what happens if flights change). "Still have questions? Reply to this email or call us at +420 378 220 068."
+- **Email 3 (72 hours):** Gentle urgency if genuine — "Prices for your selected dates may change — flight prices are updated in real-time." If no real scarcity exists, pivot: "Not sure about [destination]? Here are 2 other trips our travellers loved" — cross-sell to break decision paralysis.
+- **Remarketing sync:** During the 72h recovery window, Meta/Google show the specific trip they abandoned with the "0 CZK today" message. If they don't convert after 72h, broaden remarketing to other destinations they viewed.
+
+**Target segment:** Very warm — users who started checkout and provided email but didn't complete payment.
+
+**Ship/kill metric:** Recovery rate (% of abandoned checkouts that convert after the sequence). Target: >5%. Also monitor unsubscribe rate to ensure we're not being too aggressive (threshold: <2% per email).
+
+**Effort & timeline:** Medium effort (1 week to set up automation + write copy + design templates + coordinate remarketing audiences). Launch as soon as checkout email capture points are confirmed (Week 3-4).
+
+**Scalability note:** Abandoned checkout recovery is universally effective across markets and languages. Build the flow architecture once, then localise copy for each new market. This becomes a standard part of the market launch playbook.
+
+### Experiment 5: Social Proof at Decision Moments
+
+**Hypothesis:** Worldee has strong trust credentials (4.9/5, 876 reviews, media mentions, 4 guarantees) but these are concentrated at the bottom of the trip page and in the checkout sidebar. For a relatively new brand selling a high-ticket product (30-50K CZK), trust signals need to appear at the exact moments where users make decisions: near the price, near the CTA button, and inside the checkout flow.
+
+**What I would add:**
+- On trip page near the price box: "X travellers have booked this trip" counter + "4.9/5 from 876 reviews" badge
+- Near "Pokračovat" CTA: one-line testimonial from a verified traveller relevant to the trip ("Nejlepší dovolená, co jsme měli — Jana & Petr, Madeira 2025")
+- Inside checkout: trust bar at the top of each step showing "4.9/5 z 876 recenzí · Zrušení zdarma do 30 dní · Podpora 24/7 · Dnes zaplatíš 0 Kč"
+- Booking.com-inspired activity signals where genuine: "This trip was booked X times this month" or "X people viewed this trip today" — only if we have real data to back it. No fake scarcity.
+
+**Target segment:** All trip page visitors and checkout users.
+
+**Ship/kill metric:** Two metrics: checkout entry rate (trip page → checkout start) and checkout completion rate. Target: +15% relative increase on at least one. Secondary: qualitative feedback from session recordings (do users visibly notice and engage with the trust elements?).
+
+**Effort & timeline:** Low-medium effort (3-5 days development). Launch in Month 3 after we have solid baseline data from Months 1-2 to measure against.
+
+**Scalability note:** Trust signals need localisation for each market — local reviews, local media mentions, local support language. But the placement architecture (where trust signals appear in the journey) is universal. Build the system in CZ, adapt the content per market.
+
+## What I Would NOT Do in the First 90 Days
+
+- **Not invest in brand/awareness campaigns.** With 10K EUR, every euro needs to be measurable and tied to a funnel outcome. Brand building happens as a byproduct of great performance marketing and great product experience.
+- **Not try to fix the checkout AND launch new acquisition channels simultaneously.** Sequence, don't scatter. Fix the funnel first, then scale traffic into it.
+- **Not obsess over CPC or CTR in isolation.** A 0.50 EUR CPC that converts at 0.01% is worse than a 2.00 EUR CPC that converts at 0.5%. The metric that matters is cost per qualified action (checkout entry, lead capture, booking).
+- **Not launch in a new international market without finishing the Czech learning cycle.** The 90-day Czech sprint produces the playbook. Rushing to internationalise without it means repeating mistakes in a more expensive environment.
+`;
+
+mdContent.c = `# Section C: Getting from 0.1% to 0.6% Booking Conversion
+
+## The Big Picture: How I Would Approach This as a Growth Leader
+
+Moving from 0.1% to 0.6% is a 6x improvement. That doesn't come from one magic fix — it comes from compounding gains across the entire funnel. A 30% improvement in traffic quality × 40% improvement in trip page engagement × 50% improvement in checkout completion × a working nurture system that converts leads over weeks = you're at 0.6% without any single miraculous change.
+
+The way I'd frame this for the team: we don't need a breakthrough. We need disciplined, compounding improvements across 4-5 levers — and the math takes care of itself.
+
+### Where the Gains Come From (The Split)
+
+**~35% Funnel & UX cleanup** — the fastest, most controllable lever. The current 8-step checkout, the underperforming email capture, missing abandoned checkout flows, weak social proof at decision moments — these are all fixable without changing the core product. This is where I'd start because it improves conversion for ALL traffic, regardless of source or market.
+
+**~30% Product improvements** — some conversion barriers are product-level, not marketing-level. The "How it works" education gap for new visitors, pricing transparency and flexibility (making "0 CZK today" more prominent), the trip page structure (long page, non-sticky price box), payment options, post-booking app experience. These need collaboration with product/dev and take longer, but they move the needle significantly and — critically — they compound across every market we enter.
+
+**~20% Marketing mix & acquisition quality** — even a perfect funnel won't convert if we're sending the wrong people into it. Shifting from generic destination queries to high-intent, product-aware traffic; building a nurture system that converts over weeks/months; creating content that educates people about self-guided trips before they ever see a booking page. This changes the denominator in our conversion equation.
+
+**~15% Lead capture & nurture system** — this is the multiplier that makes the other three levers more powerful. Without nurture, we only convert people who are ready to buy on their first visit. With a working capture-and-nurture system, we extend our conversion window from one session to 90 days. For a high-consideration product like Worldee, this alone can double effective conversion rate.
+
+### Reverse-Engineering 0.6%: What Each Funnel Stage Needs to Deliver
+
+Instead of hoping for 0.6%, I'd work backwards from the target and define what needs to be true at each stage. Here's the math:
+
+**Current state (estimated):**
+- 100 trip page visitors
+- ~1-2 interact with email capture (1-2% capture rate)
+- ~5-8 enter checkout (5-8% checkout entry rate)
+- ~0.5-1 of those complete payment (~10-12% checkout completion)
+- = ~0.07% end-to-end conversion
+
+**Target state for 0.6%:**
+- 100 trip page visitors
+- ~40 meaningfully engage with the page (scroll depth, calendar interaction, itinerary expansion) — up from maybe 20-25 today
+- ~5-7 captured as leads through email/save/price alert (~5-7% capture rate)
+- ~12-15 enter checkout directly or after nurture (~12-15% checkout entry rate, boosted by better page experience + returning nurtured leads)
+- ~6-8 of those complete payment (~50-55% checkout completion — achievable with a 3-4 step flow)
+- = **~0.6% end-to-end conversion**
+
+The numbers show that no single stage needs an unrealistic improvement. We need: better engagement (+60%), better capture (from ~1% to ~5%), better checkout entry (+70%), and better checkout completion (from ~10% to ~50%). Each of these is ambitious but grounded in industry benchmarks — Booking.com's checkout completion is 60%+, and well-optimised travel lead capture mechanisms hit 5-8%.
+
+### What Would Need to Be True for 0.6% to Be Realistic and Stable
+
+For 0.6% to be sustainable (not a one-month spike), these conditions need to hold simultaneously:
+
+1. **Traffic quality threshold met:** >60% of paid traffic lands on pages matching their search intent. Generic "holiday" queries are either excluded or directed to educational content (not straight to trip pages). In international markets, this means local-language campaigns targeting product-aware and destination-specific queries, not broad tourism terms.
+
+2. **Product concept is understood within 10 seconds:** New visitors — whether in Czechia or any future market — immediately grasp what Worldee is and how it differs from Booking.com or a travel agency. This means "How it works" is above the fold, the value proposition is crystal clear, and the trip page experience educates while it sells.
+
+3. **Checkout is lean and frictionless:** No more than 3-4 steps, with smart defaults and minimal required fields. Users who want to customise can, but the default path is fast. The "0 CZK today" option is prominently featured as the primary CTA, not a secondary choice. This streamlined flow also scales internationally: fewer localisation points, simpler to adapt per market.
+
+4. **Lead capture works at scale:** At least 5% of engaged trip page visitors leave their email through value-driven mechanisms (price alerts, trip saving, PDF itinerary, quiz). This means our "conversion window" extends from one session to weeks or months — essential for a high-ticket product.
+
+5. **Nurture system converts leads into bookings:** Captured leads receive relevant, behaviour-triggered communication that moves them toward booking over time. Not spam — value. Lead-to-booking rate of 8-12% within 90 days. The nurture architecture is built once and localised per market.
+
+6. **Trust is built systematically at every decision moment:** Social proof, reviews, scarcity signals, guarantees are present near the price, near the CTA, and inside the checkout — not just at the bottom of the page. International markets need localised trust signals (local reviews, local media mentions, local payment methods).
+
+7. **We have a measurement system that tells us WHY:** Not just what happened, but why. So we can double down on what works and kill what doesn't without guessing — in every market.
+
+## Deep Dive: Two Key Levers Over 6-9 Months
+
+### Lever 1: Checkout & Payment — From Friction to Flow
+
+**The opportunity:** If the current checkout completion rate is ~10-15% (consistent with 0.07% end-to-end conversion and decent trip page engagement), then getting it to 40-50% represents a 3-4x improvement on the most controllable part of the funnel. This is the highest-confidence lever because it's entirely within our control, immediately measurable, and benefits every visitor regardless of acquisition source.
+
+**Month 1-2: Baseline & First Test**
+- Instrument every checkout step with precise event tracking. Know not just WHERE people drop but HOW they drop — do they click back, close the tab, or sit inactive for 2 minutes?
+- Establish exact drop-off rates between each step
+- Run the first A/B test: current 8-step flow vs. consolidated 4-step flow (reservation type → package review → traveller details → payment)
+- Specifically redesign the traveller details step — the reported biggest drop-off:
+  - Minimum fields only: name, email, phone for lead traveller
+  - "Add co-traveller details later" option: let people reserve first, fill in passport details when it's more natural (closer to the trip)
+  - Clear explanation: "We only need your basic info now. We'll ask for passport details 30 days before departure."
+
+**Month 3-4: Iterate on the Winner**
+- If consolidated flow wins (likely), iterate further:
+  - 4 steps vs. 3 steps — can we merge reservation type into the package step as a toggle?
+  - Single-page checkout vs. multi-step — some products convert better with everything visible on one scrollable page
+  - Progressive disclosure: show minimal fields first, reveal more only when the user takes action
+- Test specific Booking.com / Ryanair mechanics:
+  - **Booking.com approach:** "Free cancellation" as the primary trust signal at every step. For Worldee: make "Bezstarostná rezervace — dnes zaplatíš 0 Kč, zrušení zdarma do 30 dní" the default, not the upgrade. Yes, this may reduce the upsell revenue from Bezstarostná, but if it lifts checkout completion by 40%, the math works overwhelmingly in favour.
+  - **Ryanair approach:** Core booking is 2 clicks. Everything else (seats, bags, insurance) is an upsell that doesn't block progress. For Worldee: let users complete the booking with defaults, then offer upgrades on the confirmation page or in a post-booking email.
+  - **Skyscanner approach:** Price alerts for undecided users. For Worldee: if someone enters checkout but hesitates, offer "Not ready? Set a price alert for this trip" as an alternative to abandonment.
+- Implement urgency/scarcity where genuine:
+  - "Flight prices for your dates update in real-time — today's price is not guaranteed"
+  - "X people booked this trip this month" (only if real)
+  - Key principle: only use REAL scarcity. Worldee has naturally limited inventory per date and real-time flight pricing — leverage this honestly. Fake scarcity destroys trust, especially for a brand building long-term credibility across markets.
+
+**Month 5-6: Payment Flexibility as a Conversion Driver**
+- The "0 CZK today" option is Worldee's most underutilised conversion lever. It currently exists as the "Bezstarostná rezervace" upgrade (+1,870 CZK per person). This needs radical rethinking:
+  - Test making "0 CZK today" the primary CTA on the trip page, not just a checkout option. "Reserve this trip — pay 0 CZK today, full payment by [date]"
+  - Test whether the perceived "free to try" framing increases checkout entry rate even if some users later cancel
+  - Compare: Booking.com's "Free cancellation" is the single most powerful conversion tool in travel. It reduces the perceived risk of commitment to near zero.
+- Test additional payment options: deposit model (pay 20% now, rest later), instalment payments (3× monthly — standard in high-ticket e-commerce)
+- Mobile checkout optimisation — if significant traffic is mobile (likely 50%+), the 8-step flow on phone is even more painful. Prioritise mobile-first design for the simplified flow.
+- A/B test trust elements inside checkout: trust bar with guarantees at top of each step, mini-reviews, security badges. Test whether showing "what's included in your price" with a visual breakdown reduces price shock.
+
+**Month 7-9: Personalisation & Smart Defaults**
+- Use browsing behaviour to pre-fill checkout intelligently: if someone looked at 3 trips to Portugal, default to Portuguese trips in recommendations
+- Smart default packaging based on trip type: adventure trip = basic accommodation + SUV; luxury trip = premium hotel + sedan. Reduce decisions by making the default feel curated, not generic.
+- Test "express checkout" for returning visitors — one-click rebooking with saved preferences. This becomes increasingly important as Worldee builds a base of repeat customers across markets.
+- Implement dynamic value display: "You save 4,200 CZK compared to booking flights, hotel and car individually on Booking + Skyscanner + Rentalcars" — this is powerful because many users are mentally comparing Worldee to DIY booking, and seeing the concrete savings tips the balance.
+
+**Expected impact over 9 months:** Checkout completion rate from ~10-15% to ~40-50%, which accounts for roughly 3-4x improvement in end-to-end conversion for users who enter checkout.
+
+### Lever 2: Lead Capture & Nurture — From One-Shot to Ongoing Relationship
+
+**The opportunity:** Currently, if someone visits a trip page and doesn't book, the only soft conversion path is "Poslat nabídku do e-mailu" — which likely captures 1-2% of visitors based on its placement and positioning. For a product with a decision window of weeks/months for a 30-50K CZK purchase, this is the single biggest missed opportunity in the funnel. If we capture 5% of trip page visitors as leads and convert 10% of those over 90 days, we roughly double our effective conversion rate. And this system scales directly to every international market.
+
+**Month 1-2: Upgrade the Capture Layer**
+- First, measure the current performance of "Poslat nabídku do e-mailu" — what's the capture rate and what's the quality of follow-up?
+- Deploy and test multiple email capture mechanisms:
+  - **Upgrade the existing "Send to email":** more prominent placement, better value proposition ("Get this full itinerary in your inbox — with local tips you won't find on Google")
+  - **"Trip Watchdog" / price alerts:** "Watch this trip — get notified when prices drop" (high-intent, Skyscanner-style mechanic)
+  - **Exit-intent capture:** for users who spent 30+ seconds on a trip page: "Not ready yet? Save this trip and we'll keep you updated"
+  - **"Share with your travel partner":** collaborative planning trigger — send the trip to a partner/friend for joint decision making (this captures 2 emails per interaction and is unique to how travel decisions actually work)
+- Test each mechanism's capture rate independently
+- Set up abandoned checkout email flow (3-email sequence as described in Section B)
+
+**Month 3-4: Build the Nurture Engine**
+- Design segmented email flows based on user behaviour:
+  - **Destination-interested:** viewed 2+ trips in the same region → curated destination content, insider tips, seasonal recommendations
+  - **Price-sensitive:** checked multiple dates, compared departure cities → price drop alerts, best-value date notifications
+  - **Almost-booked:** entered checkout but abandoned → recovery sequence with objection handling, FAQ, social proof
+  - **Engaged but not acting:** opens emails, clicks links, never enters checkout → different angle (video testimonial, detailed trip walkthrough, limited-time offer, or "Try Day 1 in the app for free" if technically possible)
+- Build these as automated flows, not manual campaigns — they need to work at scale across markets
+- Integrate with remarketing: email non-openers get Meta retargeting, email openers get different ad creative. One coordinated journey, not three disconnected channels.
+
+**Month 5-6: Expand Capture & Build the Flywheel**
+- Launch "Trip Watchdog" (Hlídací pes) feature — users save trips and get notified when prices change, new dates open, or availability drops. This is potentially Worldee's most original retention/conversion tool because:
+  - It gives users a reason to come back
+  - It provides legitimate urgency ("The trip you're watching dropped by 2,000 CZK")
+  - It builds a list of high-intent users segmented by destination preference
+  - It works in every language and every market — price changes are universal
+- Launch "Worldee Travel Newsletter" — not product-push, but genuine travel inspiration content. Destination spotlights, traveller stories, seasonal recommendations. CTA is always soft: "See the full itinerary." This keeps leads warm and provides content for SEO.
+- Test WhatsApp/SMS for very warm leads (abandoned checkout) — higher open rates than email, more personal. Especially relevant for international markets where WhatsApp usage varies significantly.
+
+**Month 7-9: Optimise, Scale & Prepare for International**
+- Analyse the full lead-to-booking journey: average time from email capture to booking, which email has the highest conversion impact, which capture mechanism produces the highest-quality leads
+- A/B test email content: personal founder-style email vs. branded template, user-generated photos vs. stock imagery, frequency (1/week vs. 2/week)
+- Build referral program: existing bookers recommend to friends. Travel is inherently social — "We did this amazing Madeira trip through Worldee, you should check it out." Offer credit for both referrer and friend. Referral is the lowest-CAC acquisition channel and works across borders without additional ad spend.
+- Implement lead scoring: someone who visited 5 trip pages, saved 2 trips, and opened every email is far more likely to convert than someone who downloaded one PDF and never came back. Use lead scoring to prioritise remarketing spend and personalise communication intensity.
+- Document the entire capture-nurture architecture as a repeatable system: when we launch in Germany or Austria, we deploy the same flow structure with localised content, local departure cities, and local payment preferences — but the logic, timing, and segmentation rules transfer directly.
+
+**How I would sequence this to show progress, not just a big project at the end:**
+
+Ship something small every 2 weeks, measure, iterate:
+- Week 2: upgraded email capture live on trip pages
+- Week 4: abandoned checkout flow live
+- Week 6: first data on capture rates and recovery rates
+- Week 8: segmented nurture flows launching
+- Week 10: newsletter #1 sent
+- Week 12: Trip Watchdog MVP live
+- Month 4-5: full nurture system running, first leads converting through nurture
+- Month 6-9: optimisation, scaling, referral program, international deployment prep
+
+**Expected impact over 9 months:** Email capture rate of 4-6% of trip page visitors, nurture-to-booking conversion of 8-12% over 90 days, abandoned checkout recovery of 5-10%. Combined, this could add 2-3x to effective conversion rate.
+
+### Combined Impact
+
+If Lever 1 (checkout & payment optimisation) delivers 3-4x on checkout completion and Lever 2 (lead capture & nurture) delivers 2-3x on effective conversion through extended conversion window — the combined multiplication gets us from 0.1% to approximately 0.5-0.7%.
+
+Factor in improvements from traffic quality (better query targeting), product education (concept explainer reducing bounce), and social proof (trust signals at decision moments) — and 0.6% is ambitious but realistic over 6-9 months.
+
+The key insight: this doesn't require any single breakthrough. It requires disciplined, compounding improvements across the funnel — and a system architecture (measurement, nurture, checkout) that works in Czechia today and scales to new markets tomorrow.
+
+### One Big Idea: "Collaborative Trip Planning"
+
+Beyond the two deep dives above, there's one strategic opportunity I'd champion as a growth leader: **make Worldee a two-person (or family) decision tool, not a single-user booking site.**
+
+Travel decisions for couples and families are never made alone. Jana finds a trip, screenshots it, sends it to Petr on WhatsApp, they discuss, she comes back 3 days later, can't find the exact page, gives up.
+
+If Worldee built a lightweight "Share & Decide Together" feature — Jana shares a trip link that opens a shared view where both can see the itinerary, compare dates, and even leave notes ("This hotel looks amazing" / "Can we afford the premium car?") — this would:
+- Double the remarketing audience per potential booking (two people engaged, not one)
+- Create a natural reason for the second person to visit Worldee and create an account
+- Reduce the "I need to discuss with my partner" objection that kills so many high-consideration funnels
+- Generate an email capture of the partner/friend without any marketing effort
+- Be a genuine product differentiator no travel booking platform currently offers
+
+This is a bigger product investment, but it's the kind of feature that compounds across markets and becomes a moat — not just a conversion tactic.
+`;
+
+mdContent.d = `# Section D: Lead Generation and Nurturing — From First Contact to Booking
+
+## Designing From Scratch for Worldee's Reality
+
+Three constraints shape everything:
+
+**High consideration, higher ticket** — nobody impulse-buys a 30-50K CZK family vacation. People research, compare, discuss with their partner, check calendars, check budgets. The marketing system needs to respect that timeline, not fight it.
+
+**Decision window in weeks or months** — this means a single-session conversion model is fundamentally broken for most users. The system needs to be designed around the assumption that the FIRST visit is almost never the BUYING visit. The goal of the first visit is to start a relationship, not close a sale.
+
+**One brand, many destinations, ambition to scale internationally** — someone interested in Madeira might also love Iceland, or might come back in 6 months for a different trip. The relationship isn't "buy this one trip" — it's "Worldee is where I go when I'm ready to travel." And the system we build for Czechia needs to work — with localised content and channels — in Germany, Austria, the UK, or any market we enter next.
+
+With these in mind, here's how I'd design the entire lead generation and nurture system from zero.
+
+## 1. Lead Generation & Nurture Strategy: The Overall Architecture
+
+I'd build this as three layers that work together — and are designed to be language/market-agnostic in structure, localised only in content.
+
+### Layer 1: Capture (get the contact)
+The goal is to offer something valuable enough that people willingly exchange their email for it — long before they're ready to buy. This needs to feel like a gift, not a transaction. The capture mechanism should match the user's intent level: a casual browser gets a quiz, an active researcher gets a destination guide, a price-conscious planner gets a price alert.
+
+### Layer 2: Nurture (build the relationship)
+Once we have the contact, we move them through a journey from "curious about travelling" to "I know exactly which trip I want and I trust Worldee to deliver it." This isn't a linear funnel — people jump between stages, go dormant, come back. The system needs to handle that gracefully. The nurture logic (triggers, segmentation rules, timing) is universal; only the content and language change per market.
+
+### Layer 3: Convert (make it easy to buy when they're ready)
+When signals show someone is ready (repeated trip page visits, price checking, checkout attempts), the system shifts from inspiration to activation — making the booking feel like the obvious, easy, risk-free next step. "Reserve now, pay 0 CZK today" is the core message at this stage.
+
+The key insight: these three layers should feel like ONE experience to the user. Not "marketing sent me a weird email" but "Worldee keeps showing me exactly what I need at the right time."
+
+## 2. Lead Magnets & Entry Points (5 Concepts)
+
+### Lead Magnet 1: "Your Perfect Trip Match" — Interactive Quiz
+
+**What:** A 60-second interactive quiz: "What kind of traveller are you?" Questions about travel style (adventure vs. relaxation), group type (couple, family, solo), budget comfort zone, preferred climate, must-haves (beach, mountains, culture, food). At the end: personalised trip recommendations from Worldee's catalogue + option to save results and get updates.
+
+**Why it works:** Quizzes have consistently high completion rates (40-60%) because they're fun, personal, and promise a result about YOU. For Worldee specifically, it solves the paradox of choice — instead of browsing 50 trips, you get 3 that match you. It also gives Worldee rich segmentation data from day one (we know their travel style, budget, group type before we send a single email). The quiz format works identically across languages and markets — only the trip catalogue and copy need localisation.
+
+**Entry points:** Meta ads ("Find your perfect trip in 60 seconds"), blog posts, trip pages (sidebar: "Not sure which trip? Take our quiz"), Instagram stories, Pinterest pins.
+
+### Lead Magnet 2: Destination Deep-Dive Guides (PDF / Interactive)
+
+**What:** Comprehensive, beautifully designed guides for each destination: "The Ultimate Madeira Guide: 15 Things We Wish We'd Known Before Going." Not a sales pitch — genuinely useful content: best time to visit, what to pack, local food to try, hidden gems, realistic budget breakdown, cultural tips, driving tips for road trips. The guide mentions Worldee trips naturally ("Want to skip the planning? Our 8-day Madeira road trip covers all of this") but the value stands alone.
+
+**Why it works:** People in the research phase (weeks/months before booking) actively search for this information. Google queries like "Madeira travel tips" or "Iceland road trip planning" represent genuine intent. By being the best free resource, Worldee becomes the trusted advisor — and when it's time to book, they're already in the ecosystem. Each guide also feeds SEO: the landing page ranks for destination + planning queries in every language we create it for. When we enter Germany, "Island Roadtrip Tipps" becomes a ready-made acquisition channel.
+
+**Entry points:** SEO/organic (destination planning queries), Google Ads on informational queries, Pinterest (huge for travel planning), blog posts, social media.
+
+### Lead Magnet 3: Trip Watchdog (Price & Availability Alerts)
+
+**What:** "Watch this trip" button on every trip page. Enter your email, pick your preferred month, and get notified when: prices drop, new dates open, availability gets low, or a seasonal deal launches. Think Skyscanner price alerts, but for complete trip packages — which no one else offers.
+
+**Why it works:** This captures people with HIGH intent who aren't ready for a specific reason (usually price or timing). They've already found a trip they like — they just need the right moment. The alert gives them a legitimate reason to share their email AND gives Worldee a natural, non-spammy reason to email them. Every alert is inherently relevant and timely. And because it's triggered by real price/availability data, it works identically across markets — no content creation needed, just system logic.
+
+**Entry points:** Trip pages (prominent placement near price), checkout abandonment ("Not ready today? Watch this trip instead"), email footer in other communications.
+
+### Lead Magnet 4: Trip Cost Calculator / Budget Planner
+
+**What:** An interactive tool: "How much would your dream trip to [destination] actually cost?" User inputs destination, duration, travel style (budget/comfort/premium), group size → gets a personalised estimate showing Worldee's all-inclusive price vs. a detailed DIY breakdown (flights on Skyscanner + hotels on Booking.com + car on Rentalcars + planning time valued at their hourly rate). The result is: "Your Madeira road trip would cost ~X CZK if you booked everything yourself. With Worldee: Y CZK — and you save 15+ hours of planning."
+
+**Why it works:** It directly addresses the core objection ("Why wouldn't I just book it myself?") by making the comparison tangible and personal. It also captures email + rich data (destination preference, budget, group size, travel style) that feeds segmentation. The format is inherently shareable ("Look how much we'd save") and SEO-friendly ("kolik stojí dovolená na Islandu" / "how much does an Iceland trip cost"). For international expansion, the calculator auto-adapts to local currencies and departure cities — the logic is universal, the inputs are local.
+
+**Entry points:** SEO/organic (cost-related travel queries are high-volume), trip pages ("See how this compares to booking yourself"), Meta ads, blog posts.
+
+### Lead Magnet 5: "Real Traveller Stories" Video Series / Blog
+
+**What:** Short-form content (2-3 min videos or blog posts) featuring real Worldee travellers sharing their experience: how they planned, what surprised them, what they loved, their actual photos and videos. Not polished brand content — authentic, slightly messy, real. Think "Our 8 Days on Madeira with Two Kids — What Actually Happened."
+
+**Why it works:** For high-consideration purchases, social proof from real people is more persuasive than any ad. Families considering Worldee want to see OTHER families who did it and loved it. The email capture here is: "Get a new traveller story every week" — it's content people actually want. Also generates UGC that can be repurposed for ads, social, and trip pages. As Worldee expands internationally, traveller stories from different nationalities build credibility in those markets: a German family seeing another German family's Worldee experience is far more convincing than any translated marketing copy.
+
+**Entry points:** Instagram/TikTok (short clips → "Full story in our newsletter"), YouTube, blog, Meta ads (video testimonials perform consistently well in travel), trip pages (relevant stories embedded).
+
+## 3. Nurture Structure
+
+### Main Phases in Communication
+
+**Phase 1: Inspiration (Day 0-14)**
+The person just entered our world. They took a quiz, downloaded a guide, or signed up for alerts. They're curious but far from buying.
+
+Communication goal: establish Worldee as a valuable, trustworthy travel resource. NOT sell.
+
+Content: destination inspiration, traveller stories, travel tips, quiz results with trip matches. Tone is friendly, helpful, zero pressure.
+
+Frequency: 2-3 emails in first 2 weeks, then 1/week.
+
+*Transition trigger to Phase 2:* User opens 2+ emails AND clicks at least 1 trip page link, OR user visits a trip page directly from any source.
+
+**Phase 2: Education (Week 2-6)**
+They're engaging — opening emails, clicking trip links, maybe visiting trip pages. They're learning about what Worldee actually is and how self-guided trips work.
+
+Communication goal: address the "how does this work?" and "is this for me?" questions. Build understanding of the product category.
+
+Content: "How a self-guided trip works" explainer, comparison (DIY booking vs. travel agency vs. Worldee — with honest pros/cons), behind-the-scenes of how trip creators build itineraries, detailed trip breakdowns showing exactly what you get for the price, the Trip Cost Calculator result for their preferred destination.
+
+Frequency: 1 email/week, supplemented by remarketing ads showing trips they've viewed.
+
+*Transition trigger to Phase 3:* User visits a specific trip page 2+ times, OR interacts with the price calendar/departure city selector, OR uses "Send to email" feature.
+
+**Phase 3: Consideration (Week 4-12)**
+They're showing buying signals — viewing specific trip pages repeatedly, checking dates, comparing destinations.
+
+Communication goal: help them narrow down and make a decision. Remove objections.
+
+Content: "Your saved trips" reminders, price comparisons by date and departure city, FAQ (cancellation policy, what happens if flights change, what the app experience looks like, "what do I need to bring?"), testimonials from similar traveller profiles (families seeing family stories, couples seeing couple stories), "Reserve now, pay 0 CZK today" messaging.
+
+Frequency: behaviour-triggered (not calendar-based). When they view a trip page, they get a relevant email within 24h. When they check prices, they get a price alert. No action = no email. We don't spam dormant leads.
+
+*Transition trigger to Phase 4:* User enters checkout, OR user hits a threshold of 3+ trip page visits in a week + email engagement.
+
+**Phase 4: Activation (When ready)**
+They've entered checkout, or they've hit a threshold of engagement signals.
+
+Communication goal: make the booking feel easy, safe, and risk-free.
+
+Content: abandoned checkout recovery, "Pay 0 CZK today" reminder, limited availability alerts (only if genuine), direct line to support if they have questions ("Reply to this email or call +420 378 220 068"), last-mile trust signals (4.9/5 from 876 reviews, free cancellation, 24/7 support).
+
+Frequency: intensive but short — 3 emails over 72h for abandoned checkout, then back off.
+
+**Phase 5: Re-engagement (Dormant leads)**
+People who went quiet — stopped opening emails, haven't visited in 30+ days.
+
+Communication goal: one honest attempt to rekindle interest, otherwise clean the list.
+
+Content: "Still dreaming about Madeira?" with a fresh angle (new season, new photos, price drop). Or broader: "Here's what's new at Worldee" with multiple destinations. Final email: "Should we stop sending? Click here to stay, or we'll remove you in 7 days." This actually increases list quality and deliverability — and honest sunsetting builds trust.
+
+### Segmentation & Behaviour-Based Triggers
+
+**Primary segmentation dimensions:**
+- **Destination interest** — which trips/regions they've viewed or quiz-selected. Critical for personalisation and for understanding demand signals per market.
+- **Traveller type** — solo, couple, family (from quiz, form data, or inferred from group size selections). Families get different content from couples.
+- **Engagement level** — new lead, active (opens/clicks regularly), warm (viewed trip pages), hot (entered checkout), dormant (no engagement 30+ days).
+- **Entry point** — how they became a lead (quiz, guide, price alert, calculator, organic). This tells us their intent level and what content got them in.
+- **Market/language** — as we expand internationally, every lead is tagged by market. Same segmentation logic, different content and language.
+
+**Key behavioural triggers:**
+- Viewed trip page 2+ times → send that specific trip with social proof ("X travellers have booked this trip")
+- Viewed 3+ trips in same destination → send destination guide + "Your top picks in [destination]"
+- Checked prices/dates → send price alert setup invitation
+- Used Trip Cost Calculator → send comparison results + "Here's the Worldee trip that matches"
+- Entered checkout but abandoned → recovery sequence (Section B, Experiment 4)
+- Opened 5+ emails but never visited site → change approach — video content, different CTA, or "What's holding you back? Reply and tell us"
+- Dormant 30 days → re-engagement sequence
+- Booked → post-booking nurture (trip prep content, app download, upsells, referral program, review request after trip)
+
+### Combining Email, SMS/WhatsApp, and Remarketing as One System
+
+The principle: the user sees ONE coherent journey, not three disconnected channels yelling at them.
+
+**Email** is the primary nurture channel — it carries the story, the content, the detailed information. It's where we educate and inspire. Everyone gets email.
+
+**Remarketing (Meta + Google Display)** is the visual reinforcement layer. It shows trip imagery and social proof to people who engaged via email or visited the site. It doesn't repeat what email says — it complements it. If the email talked about "How self-guided trips work," the remarketing ad shows a beautiful trip photo with "Madeira from 16,753 CZK — pay 0 CZK today." Different message, same direction.
+
+**SMS/WhatsApp** is reserved for high-intent, time-sensitive moments ONLY:
+- Abandoned checkout (very warm leads): "Your Madeira trip is still saved — reserve in 2 clicks: [link]"
+- Price drop on a watched trip: "Price for your Madeira trip dropped by 2,100 CZK! New price: 28,400 CZK [link]"
+- Booking confirmation and trip reminders (post-purchase)
+- Channel preference varies by market: WhatsApp dominates in some international markets, SMS is standard in Czechia. Build the system to support both and let the market dictate the channel.
+
+Never use SMS/WhatsApp for inspiration or education — that's what email is for. SMS is for action moments.
+
+**Coordination rules:**
+- If someone converts, suppress remarketing ads for that trip immediately
+- If someone doesn't open emails but clicks remarketing ads, shift them to a "remarketing-primary" segment with less email
+- If someone is in abandoned checkout recovery, remarketing shows the specific trip they abandoned
+- Daily cap on total touchpoints across all channels: max 1 email + 1 ad impression + 0-1 SMS per day. No bombardment.
+- All coordination rules and suppression logic are platform-level, not market-level — build once, apply everywhere.
+
+**GDPR & Compliance:**
+All capture mechanisms require explicit opt-in under GDPR (ePrivacy in Czechia, applicable across EU markets). We use double opt-in for email, separate explicit consent for SMS/WhatsApp, and legitimate interest basis for remarketing with proper cookie consent (TCF 2.0 compliant). The nurture system includes easy one-click unsubscribe in every email, automatic suppression after 90 days of no engagement, and clear data processing disclosure at every capture point. This isn't just legal compliance — it's trust-building, and it's non-negotiable for a brand asking people to spend 30-50K CZK.
+
+## 4. Concrete Example: Behaviour-Based Flow for Multi-Itinerary Browsers
+
+**Scenario:** A user has viewed 3+ trip pages (e.g., Madeira road trip, Iceland 6-day adventure, Portugal coast road trip) over the past 7 days but has not saved any trip, entered checkout, or left their email through any lead magnet. They arrived through Google Search and are a "silent browser."
+
+**The challenge:** We don't have their email yet. So the flow starts with remarketing to capture the email, then transitions to email + remarketing working together.
+
+### Step 1: Smart Remarketing (Days 1-3 after browsing)
+
+**Meta remarketing ad:** Not a generic "Book now" ad. A carousel showing the 3 specific trips they viewed with the hook: "Still deciding between Madeira, Iceland and Portugal? Here's how to pick the perfect trip for you" → links to the quiz (Lead Magnet 1). The quiz captures their email and gives Worldee segmentation data.
+
+**Google Display remarketing:** Banner showing their most-viewed destination with: "Madeira, 8 dní, vše v ceně — od 16 753 Kč. Pošli si nabídku do mailu" → links to trip page with the email capture feature highlighted.
+
+**Fallback for users who never give their email:** Push server-side audience data to Google/Meta for longer-term remarketing (180-day window). When they return to Worldee, show personalised on-site experience: "Welcome back — here are the trips you were looking at" with their recently viewed trips displayed prominently. No email needed — the browser cookie or logged-in state carries the context.
+
+**Goal:** Convert anonymous browser into a known lead. If that fails, keep them in a visual remarketing loop until they either convert or the audience window expires.
+
+### Step 2: Email 1 — "Your Travel Shortlist" (Triggered when email is captured)
+
+**Subject:** Your top 3 trips — compared side by side
+
+**Content:** "You've been exploring some incredible destinations. Here's a quick comparison to help you decide:"
+
+A clean comparison table of the 3 trips they viewed: destination, duration, price from, what's included, best time to visit, trip style (adventure / relaxation / cultural). Each with a "See full itinerary" link.
+
+Below the table: "Not sure? Here's what other travellers chose:" — show which of the 3 is most popular and a one-line review.
+
+**CTA:** "See full itinerary" for each trip + secondary CTA: "Not sure? Take our 60-second quiz to find your match."
+
+**Tone:** Helpful, not pushy. Like a knowledgeable friend saying "here, I organised this for you."
+
+### Step 3: Email 2 — "Why Worldee, honestly" (Day 3 after Email 1)
+
+**Subject:** Why plan for 3 weeks when someone already did it for you?
+
+**Content:** This email addresses the core objection: "Why wouldn't I just book everything myself on Booking + Skyscanner?"
+
+Short, honest comparison:
+- DIY booking: 15+ hours research across 6 different sites, risk of logistic gaps between stops, no local insights, separate bookings to manage, no support if something goes wrong
+- Worldee: ready-made itinerary from someone who actually did the trip, everything booked in one place, app guide with audioguides and navigation during the trip, 24/7 support, free cancellation with Bezstarostná
+
+Include one real traveller quote: "Strávila jsem 3 večery plánováním Islandu. Pak jsem našla tenhle plán na Worldee a zarezervovala za 10 minut." — name, photo.
+
+If we have the Trip Cost Calculator ready: include a personalised comparison — "Your Iceland trip would cost ~42,000 CZK if you booked everything separately. On Worldee: 31,176 CZK."
+
+**CTA:** "See your shortlisted trips" (linking back to their viewed trips).
+
+**Remarketing sync:** During these 3 days, Meta shows a video testimonial from a real traveller (different from the one in the email — reinforcing, not repeating).
+
+### Step 4: Email 3 — "3 things about [destination] you probably don't know" (Day 7, personalised to most-viewed trip)
+
+**Subject:** 3 things about Iceland you probably don't know yet
+
+**Content:** Destination-specific value content focused on their most-viewed trip. Not selling — genuinely interesting: a hidden waterfall that's not in any guidebook, the best local restaurant according to their trip creator, the one thing every Iceland traveller says they wish they'd known.
+
+Ends with: "This is exactly the kind of insider knowledge that's built into every Worldee trip. Your trip creator Veronika has driven this route 4 times and designed every day to include moments like these."
+
+**CTA:** "See Veronika's 6-day Iceland itinerary" + secondary: "Set up a price alert for this trip."
+
+**Remarketing sync:** If they click the trip link but don't book, Meta shows a price-focused ad within 24h: "Island, 6 dní, vše v ceně — od 31 176 Kč. Dnes zaplatíš 0 Kč."
+
+### After the 3-email sequence:
+
+- **If they enter checkout:** transition to Activation phase (abandoned checkout flow if they don't complete)
+- **If they engage but don't act:** move to weekly newsletter with destination inspiration, continue light remarketing
+- **If they set up a price alert (Trip Watchdog):** they get alert-triggered emails (genuine, relevant, highest conversion potential)
+- **If they share the trip with a partner:** partner enters their own flow from Step 2 — now we have two engaged people for the same potential booking
+- **If they go dormant:** wait 21 days, then send re-engagement email ("Still dreaming about Iceland? Prices for spring just dropped.")
+- **If still dormant after re-engagement:** reduce to monthly newsletter only, suppress remarketing to save budget
+
+This entire flow — the logic, triggers, timing, and sequencing — is market-agnostic. When we launch in Germany, we localise the email copy, swap in German traveller testimonials, adjust departure cities, and the system runs.
+`;
+
+mdContent.e = `# Section E: Measurement and Experimentation System
+
+## North Star Metrics for the Next 6 Months
+
+I'd pick 6 metrics that together tell the full story — from top of funnel to revenue, with leading indicators in between so we can act before it's too late. Critically, these same metrics become the "market health scorecard" for every country we enter.
+
+### 1. Booking Conversion Rate (trip page view → completed booking)
+**Why:** This is THE metric. It's the single number that captures whether our entire system is working — acquisition quality, page experience, checkout flow, trust, everything. But it's a lagging indicator — by the time it moves, a lot has already happened. That's why we need the others.
+
+### 2. Lead Capture Rate (trip page view → email captured)
+**Why:** This is our leading indicator for future bookings. In a high-consideration product with weeks/months decision window, today's leads are next month's bookings. If this number is healthy and growing, we know the pipeline is filling even when bookings are flat. It also validates whether our lead magnets and capture mechanisms resonate — and it's the first metric we check when launching in a new market.
+
+### 3. Checkout Completion Rate (checkout entry → payment confirmed)
+**Why:** This isolates the conversion problem from the traffic quality problem. If checkout completion is 8%, the issue is friction in the buying process. If it's 40% but overall conversion is still low, the issue is upstream (wrong traffic, weak trip pages, missing nurture). This metric tells us WHERE to focus — and it benchmarks cleanly across markets (checkout friction is universal).
+
+### 4. Lead-to-Booking Rate (captured lead → booking within 90 days)
+**Why:** This measures whether our nurture system actually works. We can capture 10,000 emails, but if none of them ever book, we're collecting vanity metrics. This number tells us whether we're building relationships or just a mailing list. The 90-day window matches the natural decision cycle for high-ticket travel.
+
+### 5. Time to Book (first meaningful visit → completed booking)
+**Why:** This is the metric most growth teams overlook in high-consideration products — and it's one of the most actionable. If the average Time to Book is 23 days, our nurture system needs to be optimised for a 30-day window with touchpoints designed around weeks 1, 2, and 3. If it's 3 days, we need fast, intensive follow-ups. This metric also reveals whether our interventions (nurture emails, remarketing, price alerts) are actually shortening the decision cycle. When we enter new markets, Time to Book will likely be longer (less brand trust) — knowing our Czech baseline lets us set realistic expectations.
+
+### 6. Blended CAC (total marketing spend / total bookings)
+**Why:** Conversion rate means nothing if we're spending 50K CZK to acquire a booking worth 30K CZK. Blended CAC across all channels keeps us honest about the economics. As we add channels, markets, and scale, this needs to stay viable. I'd track this alongside average booking value to always see the ratio — and compare it across markets to understand where growth is efficient vs. where we're buying vanity metrics.
+
+**What I deliberately excluded and why:**
+- **Traffic volume** — vanity metric on its own. 100K visits with 0.01% conversion is worse than 10K visits with 0.5%. We measure traffic quality, not quantity.
+- **Email open rates** — useful for email optimisation but not a north star. Opens don't pay the bills.
+- **Social media followers** — even more vanity. Nice to have, not a business metric.
+- **CPC / CTR in isolation** — these are input metrics for the performance marketer, not north stars for the growth team. A high CPC with high conversion is better than a low CPC with zero conversion.
+
+## Weekly Dashboard
+
+The dashboard should fit on one screen and answer three questions in under 60 seconds: **Are we growing? Where are we losing? What should we do this week?**
+
+### Section 1: The Funnel This Week (vs. last week, vs. 4-week average)
+
+A single horizontal funnel visualisation showing:
+
+**Trip page views → Leads captured → Checkout entries → Bookings completed**
+
+Each stage shows: absolute number, conversion rate to next stage, week-over-week change (green/red arrow). This immediately shows WHERE the funnel is leaking this week.
+
+Below the funnel: Time to Book trend (rolling 30-day average) — is the decision window shortening or lengthening?
+
+### Section 2: Channel Performance (segmented by source)
+
+A table with rows for each channel (Google Search — brand, Google Search — generic, Google Search — product-aware, Meta remarketing, Meta prospecting, Email nurture, Organic/SEO, Direct, Referral) and columns showing: spend, leads captured, bookings, CAC, ROAS.
+
+Sorted by CAC ascending — so the first thing I see is our most efficient channel and the last thing is our least efficient. This drives budget allocation decisions every week.
+
+When we have multiple markets: add a market toggle (CZ / DE / AT) so we can compare the same channels across geographies.
+
+### Section 3: Experiment Tracker
+
+A simple status board: experiment name, status (running / completed / queued), days running, current result vs. baseline, confidence level (on track / needs more data / at risk / failed), decision date.
+
+Max 3 running experiments visible. If I see more than 3, we're spreading too thin.
+
+### Section 4: Leading Indicators (8-week sparklines)
+
+Four small sparkline graphs showing trends:
+- **Email list size** (growing = healthy pipeline)
+- **Returning visitor rate** (growing = nurture and remarketing are working)
+- **Average checkout steps completed before drop-off** (growing = friction is reducing)
+- **Trip Watchdog signups** (growing = high-intent pipeline building)
+
+### Section 5: This Week's Insight
+
+A single text field — not auto-generated, written by me (the growth lead) every Monday. One sentence interpreting the data and one sentence stating what we're doing about it.
+
+Examples:
+- "Checkout entries up 15% WoW but completion down 8% — the new ad copy is attracting more browsers into checkout but they're dropping at traveller details. This week: analysing session recordings for the new traffic segment to identify specific friction points."
+- "Lead capture rate jumped from 2.1% to 3.8% after deploying Trip Watchdog on Iceland pages. This week: rolling out Trip Watchdog to all trip pages and setting up the price alert email automation."
+- "Time to Book shortened from 19 days to 14 days in the cohort that received the 3-email nurture sequence. This week: expanding the nurture flow to include a 4th email with Trip Cost Calculator comparison."
+
+This is the most important section on the dashboard. Numbers without interpretation are just numbers. The insight turns data into decisions — and it creates accountability: if I write an insight, I need to act on it.
+
+### Granularity and Segmentation
+
+**Time:** Weekly view as default, with ability to drill into daily for anomaly detection. Monthly for trend reporting and stakeholder updates.
+
+**Key segmentation cuts available on click (not shown by default — dashboard stays clean):**
+- By destination (are some trips converting much better than others?)
+- By device (mobile vs. desktop — different checkout experiences, likely different conversion rates)
+- By acquisition source (which channel's traffic converts best post-click?)
+- By audience temperature (cold vs. warm vs. very warm — different expectations per segment)
+- By new vs. returning visitor (how much of our conversion comes from first visit vs. nurtured return?)
+- By market (when we expand: CZ vs. DE vs. AT — same funnel, different performance)
+
+**What I would NOT put on the weekly dashboard:** detailed ad metrics (CTR, CPC, impression share, quality score), email campaign-level stats (open rates, click rates per email), individual page analytics, SEO keyword rankings. These belong in channel-specific reports that the performance marketer and email specialist maintain. The weekly dashboard is for strategic decisions, not tactical optimisation.
+
+## Experimentation Principles
+
+### What Hypotheses Should Look Like
+
+Every experiment starts with a hypothesis in this format:
+
+**"We believe that [change] will cause [metric] to [improve/increase/decrease] by [target amount] for [segment] because [reason based on data or insight]."**
+
+Examples:
+- "We believe that reducing checkout from 8 steps to 4 will increase checkout completion rate by 25-40% for all users because session recordings show significant drop-offs at steps that only require confirming pre-selected defaults, and industry benchmarks (Booking.com, Kiwi) show 2-3 step checkouts achieve 40-60% completion."
+- "We believe that adding a 'Watch this trip' price alert button will capture 3-5% of trip page visitors because Skyscanner's price alerts show 4-8% capture rates, and Worldee users have a natural reason to wait (price/timing flexibility for high-ticket purchases)."
+- "We believe that placing a 3-step 'How it works' explainer above the fold will increase checkout entry rate by 15-25% for first-time visitors because qualitative data (support logs, session recordings) shows many users don't understand the self-guided trip concept — and this education gap is the root cause of low engagement, not price or design."
+
+Bad hypotheses (that I would push back on):
+- "Let's try a new homepage design" — no metric, no segment, no rationale, no expected impact
+- "I think green buttons convert better" — no business impact, no data backing, marginal at best
+- "We should be on TikTok" — that's a channel, not a hypothesis. The hypothesis would be: "We believe that short-form video testimonials on TikTok will generate quiz completions at <5 EUR/lead because travel content performs well on TikTok and our quiz format matches the platform's interactive culture."
+
+### Process: From Idea to Evaluation
+
+**Step 1: Idea capture (ongoing)**
+Everyone on the team can submit experiment ideas into a shared backlog. Format: idea title, expected impact (high/medium/low), effort (high/medium/low), supporting evidence or intuition. No gatekeeping at this stage — quantity is fine. Ideas can come from data, session recordings, customer support logs, competitor analysis, or gut feeling.
+
+**Step 2: Prioritisation (weekly, 30 minutes)**
+Every week, the growth team reviews the backlog using ICE scoring: Impact × Confidence × Ease. But with one additional lens: **"Does this teach us something we don't know?"** A test that teaches us something new (even if it fails) is more valuable than a safe test with a predictable outcome. We're building knowledge, not just incrementing metrics.
+
+Pick max 1-2 new experiments to design. Anything not picked stays in backlog — it's not rejected, just not now.
+
+**Step 3: Design (1-2 days)**
+Write the full hypothesis (format above), define the exact change, identify the segment, set the primary metric, define the ship/kill threshold BEFORE the test runs, estimate timeline and required sample size, and document what "success" and "failure" look like in advance.
+
+This last point is critical: defining outcomes before running the test prevents post-hoc rationalisation ("well, conversion didn't improve, but engagement did, so let's call it a win"). If engagement wasn't in the hypothesis, it's an interesting observation for the next experiment — not a reason to ship this one.
+
+**Step 4: Run (1-4 weeks depending on traffic)**
+Minimum sample size defined upfront based on the expected effect size and current traffic volume. No peeking at results before the predetermined evaluation date (unless something is technically broken). The person running the test monitors for technical issues, not for early results.
+
+For Worldee's traffic volume in Czechia, realistic timelines: high-traffic experiments (trip page changes) can reach significance in 2-3 weeks. Low-traffic experiments (checkout changes, specific destination tests) may need 4-6 weeks. This is OK — patience with data is a competitive advantage.
+
+**Step 5: Evaluate & Document (1 hour)**
+Did it hit the ship threshold? Ship it. Did it miss? Kill it. Is it inconclusive after adequate sample size? Usually means the effect is too small to matter — kill it and move on.
+
+**Document the result in the Learning Repository** (see below) — the learning, not just the outcome. What it implies for future experiments. What it changes about our mental model of the user.
+
+### Ship / Do Not Ship Thresholds
+
+**Ship:** Primary metric improved by the target amount with statistical significance (p < 0.05) and no significant negative impact on secondary metrics (e.g., checkout completion improved but average booking value dropped — investigate before shipping).
+
+**Directional ship (for low-traffic experiments):** Primary metric shows +15% or more improvement with p < 0.10 and no negative secondary signals. Ship it, but continue monitoring in production for 2 more weeks to confirm the effect holds.
+
+**Do not ship:** Primary metric did not improve, or improved below the minimum meaningful threshold.
+
+**Minimum meaningful threshold:** Set per experiment, but as a general rule: we're looking for 10%+ relative improvements on key metrics. An experiment that improves checkout completion by 1% absolute (from 10% to 11%) is likely noise or not worth the complexity of maintaining a new flow.
+
+### The Learning Repository
+
+Every completed experiment — shipped, killed, or inconclusive — gets documented in a shared Learning Repository. Format:
+
+| Experiment | Hypothesis | Result | Confidence | Key Learning | Implication for Next Experiment |
+|---|---|---|---|---|---|
+| Checkout 8→4 steps | +30% completion | +22% completion | p=0.03 | Users move faster but conversion doesn't improve at payment step | The bottleneck is trust at payment, not friction in steps. Next: test trust signals at payment. |
+| Above-fold explainer | +20% checkout entry for new visitors | +8% (not significant) | p=0.18 | New visitors engage slightly more but don't convert more | Category education may not be the primary barrier — test price/risk messaging instead. |
+| Trip Watchdog on Iceland | 3-5% capture rate | 6.2% capture rate | p=0.01 | Price sensitivity is higher than expected for this destination | Roll out to all destinations. Test if price drop alerts convert at >10%. |
+
+Over 6 months, this repository becomes the team's institutional knowledge. When a new team member joins, they read the Learning Repository — not a strategy deck. When we enter a new market, we review which Czech learnings likely transfer and which need retesting.
+
+This is what separates a growth team that compounds knowledge from one that just runs tests.
+
+### Avoiding the Overloaded Backlog Problem
+
+This is a real risk — I've seen teams with 50 experiment ideas and zero hard decisions. Here's how I'd prevent it:
+
+**Rule 1: Maximum 2-3 experiments running simultaneously.** No exceptions. If you want to start something new, something else needs to finish or die first. This forces prioritisation and ensures each experiment gets enough attention and traffic to produce a real result.
+
+**Rule 2: Every experiment has a kill date.** Set at design time. If we haven't reached sufficient sample size by the kill date, we either make a decision with what we have or acknowledge the experiment wasn't viable at current traffic levels and move on. No zombie tests running for months consuming traffic and attention.
+
+**Rule 3: Monthly backlog cleanup.** Any idea that's been in the backlog for 2+ months without being picked gets reviewed: is it still relevant? Has the context changed? If not relevant, archive it. If relevant but we keep deprioritising it, ask why — maybe it's not actually impactful, or maybe we're avoiding something hard.
+
+**Rule 4: Results drive the next experiment.** The best source of new hypotheses is the result of the last experiment. If checkout simplification worked, the next question is "which step mattered most — can we go further?" If it didn't work, "why not — was our assumption wrong, or was the execution off?" This creates a chain of learning instead of a random scatter of unrelated tests.
+
+**Rule 5: One "wild card" experiment per quarter.** Most experiments should be data-driven and incremental. But once per quarter, we run something bold — a fundamentally different approach that challenges our assumptions.
+
+Example Q2 wild card: **"Trip Preview" landing page.** Instead of the current long-form trip detail page (which requires significant scrolling), create a radically simplified page for paid social traffic: 3 hero photos, 1-paragraph description, price, key inclusions, "Reserve for 0 CZK" CTA. Zero scrolling needed. Hypothesis: for cold social traffic that hasn't self-selected for deep research, shorter = higher conversion because the page matches the attention span of the channel. This might fail completely — or it might reveal that our long trip pages are optimised for SEO and organic but wrong for paid social. Either outcome is a major learning.
+
+This prevents the incrementalism trap — where we optimise our way to a local maximum (10% better checkout, 15% better email, 12% better ads) but never find the 2x opportunity that requires rethinking an assumption.
+
+## Scaling the System Internationally
+
+One final note on how this measurement and experimentation framework scales:
+
+**The dashboard structure is universal.** Same 5 sections, same metrics, same granularity. When we launch in Germany, we add a market filter — not a new dashboard. Consistency across markets enables comparison and avoids "different teams measuring different things differently."
+
+**The experimentation process is universal.** Same hypothesis format, same ICE prioritisation, same ship/kill thresholds, same Learning Repository. When a Czech experiment produces a learning, it gets tagged: "Likely universal" or "Likely market-specific." Universal learnings (e.g., "3-step checkout outperforms 8-step") get deployed in every new market by default. Market-specific learnings (e.g., "Czech users respond better to price-led messaging") get retested in new markets before assuming they transfer.
+
+**The north star metrics are universal,** but the baselines and targets will differ by market. Czechia at Month 6 might have 0.4% conversion; Germany at Month 1 might have 0.1%. That's expected — the system tells us whether each market is improving at a healthy rate, not whether they're all at the same level.
+
+This is what "building a growth engine" means in practice: not just optimising one market, but creating a system of measurement, experimentation, and learning that compounds across every market we enter.
+`;
+
+/* ── Render markdown ── */
+document.addEventListener('DOMContentLoaded', () => {
+  const ids = ['a','b','c','d','e'];
+  ids.forEach(id => {
+    const el = document.getElementById('md-' + id);
+    if (el && mdContent[id]) {
+      el.innerHTML = marked.parse(mdContent[id]);
+    }
+  });
+
+  /* ── Intersection Observer for active nav ── */
+  const links = document.querySelectorAll('.nav a');
+  const sections = document.querySelectorAll('.section');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector('.nav a[data-section="' + e.target.id + '"]');
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+  sections.forEach(s => obs.observe(s));
+});
+
+/* ── Downloads ── */
+const filenames = {
+  a: 'case_study_section_a.md',
+  b: 'case_study_section_b.md',
+  c: 'case_study_section_c.md',
+  d: 'case_study_section_d.md',
+  e: 'case_study_section_e.md'
+};
+
+function downloadSection(id) {
+  const blob = new Blob([mdContent[id]], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filenames[id];
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function downloadAll() {
+  const all = ['a','b','c','d','e'].map(id =>
+    mdContent[id]
+  ).join('\n\n---\n\n');
+  const blob = new Blob([all], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'worldee_case_study_full.md';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
